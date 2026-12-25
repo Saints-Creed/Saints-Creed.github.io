@@ -1,0 +1,347 @@
+/* Lucifer Morningstar Tech — shared stylesheet */
+
+:root {
+  --bg: #0c0908;
+  --bg-raised: #16110f;
+  --bg-card: #1c1512;
+  --ink: #f4ece4;
+  --muted: #cbb8aa;
+  --line: rgba(212, 175, 106, 0.28);
+  --gold: #d4af6a;
+  --gold-bright: #f0d59a;
+  --crimson: #9b2335;
+  --crimson-deep: #6e1524;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --max: 1080px;
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 50% -120px, rgba(155, 35, 53, 0.28), transparent 70%),
+    radial-gradient(800px 400px at 100% 10%, rgba(212, 175, 106, 0.08), transparent 55%),
+    var(--bg);
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover,
+a:focus-visible {
+  color: #fff4d6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 20;
+  padding: 0.5rem 0.8rem;
+  background: var(--gold);
+  color: #1a120c;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: rgba(12, 9, 8, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.brand:hover,
+.brand:focus-visible {
+  color: var(--gold-bright);
+}
+
+.mark {
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav a:hover,
+.nav a:focus-visible,
+.nav a[aria-current="page"] {
+  color: var(--gold-bright);
+}
+
+main {
+  flex: 1;
+  padding: 2.5rem 0 4rem;
+}
+
+.hero {
+  padding: 2.4rem 0 2.8rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--gold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff8ef;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+
+h2 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.2rem;
+}
+
+.lede,
+.section p,
+.legal p,
+.legal li {
+  color: var(--muted);
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 0 0 1.6rem;
+  font-size: 1.15rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #b52a3d, var(--crimson-deep));
+  color: #fff8ef;
+  border: 1px solid rgba(240, 213, 154, 0.25);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+.btn-ghost {
+  color: var(--gold-bright);
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.section {
+  padding: 2.2rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(28, 21, 18, 0.95), rgba(18, 13, 11, 0.95));
+  box-shadow: var(--shadow);
+}
+
+.card p {
+  margin: 0;
+}
+
+.note {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--gold);
+  background: rgba(212, 175, 106, 0.08);
+  color: var(--muted);
+}
+
+.contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  margin: 0.45rem 0;
+  color: var(--muted);
+}
+
+.contact-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legal {
+  max-width: 46rem;
+}
+
+.legal h2 {
+  margin-top: 1.8rem;
+}
+
+.legal ul {
+  padding-left: 1.2rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: #090706;
+  padding: 1.6rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.site-footer p,
+.site-footer li {
+  margin: 0.25rem 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer strong {
+  color: var(--ink);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--gold-bright);
+}
+
+@media (min-width: 720px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 719px) {
+  html {
+    scroll-padding-top: 8.75rem;
+  }
+
+  main {
+    padding-top: 1.6rem;
+  }
+
+  .hero {
+    padding-top: 1.2rem;
+  }
+}
